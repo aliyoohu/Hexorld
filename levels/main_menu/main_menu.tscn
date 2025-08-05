@@ -1,0 +1,92 @@
+[gd_scene load_steps=16 format=3 uid="uid://cxtwqv0fc2uij"]
+
+[ext_resource type="Script" path="res://levels/main_menu/main_menu.gd" id="1_birob"]
+[ext_resource type="Texture2D" uid="uid://cr8ck5prx70pm" path="res://levels/main_menu/title/1н.png" id="3_45o6o"]
+[ext_resource type="Texture2D" uid="uid://cnxds4bkab3rp" path="res://levels/main_menu/title/2н.png" id="4_h6cam"]
+[ext_resource type="Texture2D" uid="uid://cqgh056hi857i" path="res://levels/main_menu/title/3н.png" id="5_xmj5f"]
+[ext_resource type="Texture2D" uid="uid://cf844g0ngfwjl" path="res://levels/main_menu/title/4н.png" id="6_iso8d"]
+[ext_resource type="Texture2D" uid="uid://cpw1uq3sy1ckg" path="res://levels/main_menu/title/5н.png" id="7_iw3ju"]
+[ext_resource type="Texture2D" uid="uid://dlcnd1mwb1nin" path="res://levels/main_menu/title/6н.png" id="8_cd480"]
+[ext_resource type="Texture2D" uid="uid://5i7uqmqw1pnp" path="res://levels/main_menu/title/7н.png" id="9_70ikq"]
+[ext_resource type="Texture2D" uid="uid://dresdhvyra247" path="res://levels/main_menu/1712939665278.png" id="10_ngjsr"]
+[ext_resource type="Texture2D" uid="uid://b8yxc7bhpjcir" path="res://levels/main_menu/buttons/play_black.png" id="11_txgip"]
+[ext_resource type="Texture2D" uid="uid://dau88ed06jtbn" path="res://levels/main_menu/buttons/play_white.png" id="12_d2q3a"]
+[ext_resource type="Texture2D" uid="uid://ctuxxnacluoi6" path="res://levels/main_menu/buttons/еxit_black.png" id="13_7qgfb"]
+[ext_resource type="Texture2D" uid="uid://60153puteqms" path="res://levels/main_menu/buttons/еxit_white.png" id="14_sxpqs"]
+[ext_resource type="AudioStream" uid="uid://105eacngbblh" path="res://theme.wav" id="14_tfjoi"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_20al1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_45o6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h6cam")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xmj5f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_iso8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_iw3ju")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_cd480")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_70ikq")
+}],
+"loop": true,
+"name": &"Name",
+"speed": 5.0
+}]
+
+[node name="Main Menu" type="Node2D"]
+script = ExtResource("1_birob")
+
+[node name="Title" type="AnimatedSprite2D" parent="."]
+position = Vector2(680, 168)
+scale = Vector2(3.15234, 3.15234)
+sprite_frames = SubResource("SpriteFrames_20al1")
+animation = &"Name"
+autoplay = "Name"
+frame = 6
+frame_progress = 0.849844
+
+[node name="BG" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(640, 360)
+scale = Vector2(1.50235, 1.5)
+texture = ExtResource("10_ngjsr")
+metadata/_edit_lock_ = true
+
+[node name="PlayB" type="TextureButton" parent="."]
+offset_left = 736.0
+offset_top = 256.0
+offset_right = 836.0
+offset_bottom = 312.0
+texture_normal = ExtResource("11_txgip")
+texture_pressed = ExtResource("11_txgip")
+texture_hover = ExtResource("12_d2q3a")
+stretch_mode = 0
+
+[node name="ExitB" type="TextureButton" parent="."]
+offset_left = 728.0
+offset_top = 344.0
+offset_right = 835.0
+offset_bottom = 400.0
+texture_normal = ExtResource("13_7qgfb")
+texture_pressed = ExtResource("13_7qgfb")
+texture_hover = ExtResource("14_sxpqs")
+stretch_mode = 0
+
+[node name="theme" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_tfjoi")
+volume_db = 3.611
+autoplay = true
+
+[connection signal="pressed" from="PlayB" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="ExitB" to="." method="_on_exit_pressed"]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://bv6uqdky1qtmp"]
+
+[ext_resource type="Script" path="res://levels/hexheim_logo/hexheim_logo.gd" id="1_qy2oy"]
+[ext_resource type="VideoStream" path="res://levels/hexheim_logo/FINAL.ogv" id="2_fja55"]
+
+[node name="Hexheim" type="Node2D"]
+script = ExtResource("1_qy2oy")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stream = ExtResource("2_fja55")
+autoplay = true
+metadata/_edit_lock_ = true
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

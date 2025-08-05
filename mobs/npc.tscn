@@ -1,0 +1,166 @@
+[gd_scene load_steps=22 format=3 uid="uid://drqwpfx4ggfon"]
+
+[ext_resource type="Script" path="res://mobs/npc.gd" id="1_pq4wq"]
+[ext_resource type="Texture2D" uid="uid://xbq47h1c831i" path="res://sprites/satyr-Sheet.png" id="2_vdstm"]
+[ext_resource type="FontFile" uid="uid://dehnlb4on7exg" path="res://sprites2/font/minecraft-ten-font-cyrillic.ttf" id="3_8lwc0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjs2h"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqjml"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dsee"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8ac0"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wb7vc"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1q2t"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kawgi"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgw26"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ia0ea"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mofeu"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rye02"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(128, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3wrj"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(160, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lryko"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(192, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bo5rc"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(224, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kiq56"]
+atlas = ExtResource("2_vdstm")
+region = Rect2(256, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ryvpr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjs2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqjml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dsee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8ac0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wb7vc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1q2t")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kawgi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgw26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ia0ea")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mofeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rye02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3wrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lryko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bo5rc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kiq56")
+}],
+"loop": false,
+"name": &"teleport",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7u8gg"]
+size = Vector2(40, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jleaj"]
+radius = 224.0
+
+[node name="NPC" type="CharacterBody2D"]
+script = ExtResource("1_pq4wq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2.62891, 2.62891)
+sprite_frames = SubResource("SpriteFrames_ryvpr")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
+
+[node name="physics" type="CollisionShape2D" parent="."]
+light_mask = 2
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_7u8gg")
+
+[node name="PlayerTalk" type="Area2D" parent="."]
+position = Vector2(0, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerTalk"]
+shape = SubResource("CircleShape2D_jleaj")
+metadata/_edit_lock_ = true
+
+[node name="Talk" type="Label" parent="."]
+offset_left = -128.0
+offset_top = -112.0
+offset_right = 128.0
+offset_bottom = -78.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_8lwc0")
+theme_override_font_sizes/font_size = 20
+text = "нажмите q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="PlayerTalk" to="." method="_on_area_2d_body_entered"]
